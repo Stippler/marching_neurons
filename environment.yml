@@ -1,0 +1,38 @@
+name: marching_neurons
+channels:
+  - conda-forge
+  - pytorch
+  - nvidia
+  - defaults
+dependencies:
+  # Python version
+  - python=3.11
+
+  # Core dependencies
+  - numpy>=1.24.0
+  - scipy>=1.11.0
+  - pandas>=2.0.0
+  
+  # Visualization
+  - matplotlib>=3.7.0
+  - seaborn>=0.12.0
+  
+  # Utilities
+  - tqdm>=4.65.0
+  - numba>=0.57.0
+  - click>=8.1.0
+  
+  # Pip dependencies
+  - pip
+  - pip:
+    # JAX with CUDA 13 support
+    - jax[cuda13]
+    - torch --index-url https://download.pytorch.org/whl/cu130
+    
+    # Mesh processing libraries
+    - trimesh>=3.23.0
+    - open3d>=0.17.0
+    - pyvista>=0.42.0
+    - pyacvd>=0.2.9
+    - plyfile>=1.0.0
+
